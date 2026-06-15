@@ -65,6 +65,24 @@ def print_books(storage):
         print(f"{book['id']}. {book['title']} — {book['author']} ({status})")
 
 
+def find_books(storage):
+    query = input("Что искать: ").strip().lower()
+    found = []
+
+    for book in storage.all():
+        title = book["title"].lower()
+        author = book["author"].lower()
+        if query in title or query in author:
+            found.append(book)
+
+    if len(found) == 0:
+        print("Ничего нет")
+        return
+
+    for book in found:
+        print(f"{book['id']}. {book['title']} — {book['author']}")
+
+
 def main():
     storage = BookStorage(FILE_NAME)
 
@@ -73,6 +91,7 @@ def main():
         print("1 - добавить книгу")
         print("2 - показать список")
         print("3 - отметить прочитанной")
+        print("4 - поиск")
         print("0 - выход")
 
         command = input("> ").strip()
@@ -95,6 +114,8 @@ def main():
                     print("Не нашел")
             except ValueError:
                 print("Нужен номер")
+        elif command == "4":
+            find_books(storage)
         elif command == "0":
             break
         else:
