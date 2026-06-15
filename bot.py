@@ -16,8 +16,11 @@ class BookStorage:
             self.books = []
             return
 
-        with open(self.file_name, encoding="utf-8") as f:
-            self.books = json.load(f)
+        try:
+            with open(self.file_name, encoding="utf-8") as f:
+                self.books = json.load(f)
+        except json.JSONDecodeError:
+            self.books = []
 
     def save(self):
         with open(self.file_name, "w", encoding="utf-8") as f:
